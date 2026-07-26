@@ -1,0 +1,92 @@
+[
+  {
+    "id": "WP-001",
+    "habitation": "Rampura",
+    "type": "Hand Pump",
+    "latitude": 26.9124,
+    "longitude": 75.7873,
+    "condition": "Working",
+    "lastChecked": "2026-07-20"
+  },
+  {
+    "id": "WP-002",
+    "habitation": "Sultanpur Khurd",
+    "type": "Public Tap",
+    "latitude": 26.9280,
+    "longitude": 75.8020,
+    "condition": "Broken",
+    "lastChecked": "2026-06-10"
+  },
+  {
+    "id": "WP-003",
+    "habitation": "Devgaon",
+    "type": "Water Tank",
+    "latitude": 26.8990,
+    "longitude": 75.7650,
+    "condition": "Working",
+    "lastChecked": "2026-07-22"
+  },
+  {
+    "id": "WP-004",
+    "habitation": "Bhagwanpura",
+    "type": "Hand Pump",
+    "latitude": 26.9401,
+    "longitude": 75.7790,
+    "condition": "Broken",
+    "lastChecked": "2026-05-02"
+  },
+  {
+    "id": "WP-005",
+    "habitation": "Kishanpura",
+    "type": "Public Tap",
+    "latitude": 26.9052,
+    "longitude": 75.8155,
+    "condition": "Working",
+    "lastChecked": "2026-07-18"
+  },
+  {
+    "id": "WP-006",
+    "habitation": "Nangla Bharota",
+    "type": "Hand Pump",
+    "latitude": 26.9185,
+    "longitude": 75.7935,
+    "condition": "Broken",
+    "lastChecked": "2026-04-14"
+  },
+  {
+    "id": "WP-007",
+    "habitation": "Mahuwa Kalan",
+    "type": "Water Tank",
+    "latitude": 26.8875,
+    "longitude": 75.7980,
+    "condition": "Working",
+    "lastChecked": "2026-07-24"
+  },
+  {
+    "id": "WP-008",
+    "habitation": "Jaitpura",
+    "type": "Hand Pump",
+    "latitude": 26.9330,
+    "longitude": 75.7715,
+    "condition": "Broken",
+    "lastChecked": "2026-07-01"
+  },
+  {
+    "id": "WP-009",
+    "habitation": "Chandpole Ki Dhani",
+    "type": "Public Tap",
+    "latitude": 26.9005,
+    "longitude": 75.7860,
+    "condition": "Working",
+    "lastChecked": "2026-07-15"
+  },
+  {
+    "id": "WP-010",
+    "habitation": "Govindpura",
+    "type": "Water Tank",
+    "latitude": 26.9455,
+    "longitude": 75.8090,
+    "condition": "Broken",
+    "lastChecked": "2026-03-08"
+  }
+]

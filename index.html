@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Village Water Point Status Dashboard | Panchayat Office</title>
+<meta name="description" content="Real-time status dashboard for village water points - Panchayat Office" />
+
+<!-- Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<!-- Custom Styles -->
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="header-brand">
+        <span class="brand-icon">💧</span>
+        <div>
+          <h1>Village Water Point Status Dashboard</h1>
+          <p class="header-subtitle">Panchayat Office &mdash; Rural Water Supply Monitoring</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <div id="currentDate" class="current-date"></div>
+        <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+    <nav id="mainNav" class="main-nav">
+      <a href="#stats" class="nav-link active-link">Overview</a>
+      <a href="#tableSection" class="nav-link">Water Points</a>
+      <a href="#mapSection" class="nav-link">Map View</a>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+
+    <!-- ============ LOADING SPINNER ============ -->
+    <div id="loadingSpinner" class="loading-wrapper">
+      <div class="spinner"></div>
+      <p>Loading survey data...</p>
+    </div>
+
+    <!-- ============ ERROR / EMPTY MESSAGES ============ -->
+    <div id="messageBox" class="message-box hidden"></div>
+
+    <!-- ============ MAIN CONTENT (hidden until data loads) ============ -->
+    <div id="mainContent" class="hidden">
+
+      <!-- ============ STATISTIC CARDS ============ -->
+      <section id="stats" class="stats-grid">
+        <div class="stat-card total">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <span class="stat-label">Total Water Points</span>
+            <span id="totalCount" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="stat-card working">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <span class="stat-label">Working</span>
+            <span id="workingCount" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="stat-card broken">
+          <div class="stat-icon">⛔</div>
+          <div class="stat-info">
+            <span class="stat-label">Broken</span>
+            <span id="brokenCount" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="stat-card priority">
+          <div class="stat-icon">🚨</div>
+          <div class="stat-info">
+            <span class="stat-label">Longest Out of Service</span>
+            <span id="longestOutage" class="stat-value">-</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HIGH PRIORITY BANNER ============ -->
+      <div id="priorityBanner" class="priority-banner hidden"></div>
+
+      <!-- ============ CONTROLS: SEARCH + FILTER ============ -->
+      <section class="controls-bar">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by village name, ID or type..."
+            aria-label="Search water points"
+          />
+        </div>
+
+        <label class="filter-checkbox">
+          <input type="checkbox" id="brokenOnlyFilter" />
+          <span class="checkbox-custom"></span>
+          Show Only Broken
+        </label>
+
+        <div class="results-count">
+          <span id="resultsCount">0</span> point(s) shown
+        </div>
+      </section>
+
+      <!-- ============ TABLE SECTION ============ -->
+      <section id="tableSection" class="table-section">
+        <h2 class="section-title">Water Point Records</h2>
+        <div class="table-wrapper">
+          <table id="waterTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Village</th>
+                <th>Type</th>
+                <th>Condition</th>
+                <th>Days Out of Service</th>
+                <th>Last Checked</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Rows injected by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+        <p id="noResultsMsg" class="no-results hidden">No matching water points found.</p>
+      </section>
+
+      <!-- ============ MAP SECTION ============ -->
+      <section id="mapSection" class="map-section">
+        <h2 class="section-title">Map View &mdash; Water Point Locations</h2>
+        <div class="map-legend">
+          <span><i class="legend-dot green"></i> Working</span>
+          <span><i class="legend-dot red"></i> Broken</span>
+        </div>
+        <div id="map"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer">
+    <p>&copy; <span id="footerYear"></span> Gram Panchayat Office &mdash; Village Water Point Monitoring System</p>
+    <p class="footer-note">Built for rural infrastructure transparency | Data updated manually by field surveyors</p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- App Script -->
+  <script src="script.js"></script>
+</body>
+</html>
